@@ -5,22 +5,16 @@ import { CartContext } from "../context/CartContext"
 
 export const CatalogPage = () => {
 
-    const { products } = useContext( ProductsContext )
+    const { products, loading, error } = useContext(ProductsContext)
 
-    const { addPurchase, removePurchase } = useContext(CartContext)
-
-    const addHandler = (purchase) => {
-        addPurchase(purchase)
-    }
-
-    const removeHandler = (id) => {
-        removePurchase(id)
-    }
+    const { addPurchase, removePurchase, isInCart } = useContext(CartContext)
 
     return (
         <>
             <h1>Products Catalog:</h1>
             <hr />
+            {loading && <p>Loading products...</p>}
+            {error && <div className="alert alert-danger">{error}</div>}
             {products.map(product => (
                 <Card
                     key={product.id}
@@ -28,8 +22,9 @@ export const CatalogPage = () => {
                     title={product.title}
                     description={product.description}
                     price={product.price}
-                    addHandler={() => addHandler(product)}
-                    removeHandler={() => removeHandler(product.id)}
+                    added={isInCart(product.id)}
+                    addHandler={() => addPurchase(product)}
+                    removeHandler={() => removePurchase(product.id)}
                 ></Card>
             ))}
         </>

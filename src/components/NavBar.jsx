@@ -6,13 +6,13 @@ import { CartContext } from "../context/CartContext"
 
 
 export const NavBar = () => {
-    const { purchasesList } = useContext(CartContext)
+    const { totalItems } = useContext(CartContext)
 
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-light">
         <div className="container-fluid">
-            <NavLink to="/" className="navbar-brand" href="#">All Products</NavLink>
-            <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <NavLink to="/" className="navbar-brand">All Products</NavLink>
+            <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span className="navbar-toggler-icon"></span>
             </button>
 
@@ -23,7 +23,7 @@ export const NavBar = () => {
                     </li>
                 </ul>
                 <NavLink to="/cart">
-                    <Badge badgeContent={purchasesList.length} color="secondary">
+                    <Badge badgeContent={totalItems} color="secondary">
                         <ShoppingCart color="action" />
                     </Badge>
                 </NavLink>

@@ -1,16 +1,7 @@
-import { useState } from "react"
+import PropTypes from "prop-types"
 import '../styles/card.css'
 
-export const Card = ({image, title, description, price, addHandler, removeHandler}) => {
-    const [added, setAdded] = useState(false)
-    const removeClick = (e) => {
-        removeHandler()
-        setAdded(false)
-    }
-    const addClick = () => {
-        addHandler()
-        setAdded(true)
-    }
+export const Card = ({ image, title, description, price, added, addHandler, removeHandler }) => {
 
     return (
         <div className="card">
@@ -18,19 +9,19 @@ export const Card = ({image, title, description, price, addHandler, removeHandle
             <div className="card-content">
                 <h3 className="card-title">{title}</h3>
                 <p className="card-description">{description}</p>
-                <p className="card-price">${price}</p>
-                {added 
+                <p className="card-price">${price.toFixed(2)}</p>
+                {added
                     ? <button
                         type="button"
                         className="button-remove"
-                        onClick={removeClick}
+                        onClick={removeHandler}
                     >
                         Remove from Cart
                     </button>
                     : <button
                         type="button"
                         className="button-add"
-                        onClick={addClick}
+                        onClick={addHandler}
                     >
                         Add to Cart
                     </button>
@@ -39,4 +30,14 @@ export const Card = ({image, title, description, price, addHandler, removeHandle
 
         </div>
     )
+}
+
+Card.propTypes = {
+    image: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    description: PropTypes.string,
+    price: PropTypes.number.isRequired,
+    added: PropTypes.bool.isRequired,
+    addHandler: PropTypes.func.isRequired,
+    removeHandler: PropTypes.func.isRequired,
 }

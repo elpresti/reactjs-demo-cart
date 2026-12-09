@@ -10,7 +10,7 @@ export const CartPage = () => {
   }
 
   const handlePrint = () => {
-    print()
+    window.print()
   }
 
   return (
@@ -29,13 +29,14 @@ export const CartPage = () => {
             purchasesList.map(item => (
               <tr key={item.id}>
                 <th>{item.title}</th>
-                <td>${item.price}</td>
+                <td>${item.price.toFixed(2)}</td>
                 <td>
                   <button 
                     className="btn btn-outline-primary"
                     onClick={ () => decrementQuantity(item.id)}
+                    disabled={item.quantity <= 1}
                   >-</button>
-                  <button className="btn btn-primary">{item.quantity}</button>
+                  <span className="btn btn-primary disabled" aria-label="Quantity">{item.quantity}</span>
                   <button 
                     className="btn btn-outline-primary"
                     onClick={ () => incrementQuantity(item.id)}
@@ -63,7 +64,7 @@ export const CartPage = () => {
         <button 
           className="btn btn-primary"
           onClick={handlePrint}
-          disabled={purchasesList < 1}
+          disabled={purchasesList.length === 0}
         >BUY</button>
       </div>
     </>
